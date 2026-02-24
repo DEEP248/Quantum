@@ -2,6 +2,9 @@
 
 > A cinematic, 4K-resolution, Awwwards-level website featuring immersive WebGL animations, GPU-accelerated motion design, and ultra-premium interaction design.
 
+**🚀 [Live Demo](https://quantum-horizon-hrczb7kqi-deep24s-projects-3dbea643.vercel.app)**
+
+
 ![Quantum Horizon](https://img.shields.io/badge/React-18-61DAFB?style=flat&logo=react)
 ![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=flat&logo=vite)
 ![Three.js](https://img.shields.io/badge/Three.js-r160-000000?style=flat&logo=three.js)
@@ -58,7 +61,7 @@
 
 ```bash
 # Clone the repository
-git clone <your-repo-url> quantum-horizon
+git clone https://github.com/DEEP248/Quantum.git quantum-horizon
 cd quantum-horizon
 
 # Install dependencies
@@ -163,7 +166,7 @@ src/
 
 ### One-Click Deploy
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=<your-repo-url>)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/DEEP248/Quantum)
 
 ### Manual Deploy
 
