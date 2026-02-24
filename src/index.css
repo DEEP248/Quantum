@@ -1,0 +1,267 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base Reset & Theme Variables ── */
+:root {
+  --color-bg: #06060e;
+  --color-bg-alt: #0a0a1a;
+  --color-surface: rgba(15, 15, 35, 0.6);
+  --color-glass: rgba(255, 255, 255, 0.05);
+  --color-text: #e8e6f0;
+  --color-text-muted: #8b87a0;
+  --color-neon-violet: #b44aff;
+  --color-neon-blue: #00d4ff;
+  --color-neon-pink: #ff2d95;
+  --color-neon-green: #00ff88;
+  --color-gradient-1: #b44aff;
+  --color-gradient-2: #00d4ff;
+  --cursor-size: 20px;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.light {
+  --color-bg: #f0eef5;
+  --color-bg-alt: #e8e6f0;
+  --color-surface: rgba(255, 255, 255, 0.7);
+  --color-glass: rgba(180, 74, 255, 0.05);
+  --color-text: #1a1828;
+  --color-text-muted: #6b6580;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: auto;
+  /* Lenis handles scrolling */
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+::selection {
+  background: rgba(180, 74, 255, 0.4);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-neon-violet), var(--color-neon-blue));
+  border-radius: 10px;
+}
+
+/* ── Utility Classes ── */
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, var(--color-neon-violet), var(--color-neon-blue));
+  }
+
+  .text-gradient-reverse {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, var(--color-neon-blue), var(--color-neon-violet));
+  }
+
+  .border-gradient {
+    border-image: linear-gradient(135deg, var(--color-neon-violet), var(--color-neon-blue)) 1;
+  }
+
+  .glass {
+    background: var(--color-glass);
+    backdrop-filter: blur(12px) saturate(120%);
+    -webkit-backdrop-filter: blur(12px) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    will-change: transform;
+  }
+
+  .glass-strong {
+    background: rgba(15, 15, 35, 0.85);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    will-change: transform, opacity;
+  }
+
+  .glow-violet {
+    box-shadow: 0 0 20px rgba(180, 74, 255, 0.3),
+      0 0 60px rgba(180, 74, 255, 0.1),
+      inset 0 0 20px rgba(180, 74, 255, 0.05);
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3),
+      0 0 60px rgba(0, 212, 255, 0.1),
+      inset 0 0 20px rgba(0, 212, 255, 0.05);
+  }
+
+  .neon-border {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .neon-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, var(--color-neon-violet), var(--color-neon-blue), var(--color-neon-violet));
+    background-size: 200% 200%;
+    animation: gradient-shift 4s ease infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .noise-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  }
+}
+
+/* ── Component Styles ── */
+@layer components {
+  .section-container {
+    @apply relative w-full max-w-7xl mx-auto px-6 md:px-10 lg:px-16;
+  }
+
+  .section-padding {
+    @apply py-24 md:py-32 lg:py-40;
+  }
+
+  .heading-xl {
+    @apply font-display font-extrabold text-5xl md:text-7xl lg:text-8xl xl:text-9xl leading-none tracking-tight;
+  }
+
+  .heading-lg {
+    @apply font-display font-bold text-4xl md:text-5xl lg:text-6xl leading-tight tracking-tight;
+  }
+
+  .heading-md {
+    @apply font-display font-semibold text-2xl md:text-3xl lg:text-4xl leading-tight;
+  }
+
+  .body-lg {
+    @apply font-body text-lg md:text-xl leading-relaxed;
+  }
+
+  .body-md {
+    @apply font-body text-base md:text-lg leading-relaxed;
+  }
+
+  .label {
+    @apply font-mono text-xs md:text-sm uppercase tracking-widest;
+  }
+}
+
+/* ── Animations ── */
+@keyframes gradient-shift {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes float-gentle {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  33% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+
+  66% {
+    transform: translateY(-5px) rotate(-0.5deg);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+/* ── Responsive cursor ── */
+@media (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Mobile adjustments ── */
+@media (max-width: 768px) {
+  .heading-xl {
+    font-size: 2.5rem;
+  }
+}
